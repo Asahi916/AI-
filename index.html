@@ -4,7 +4,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>AIを用いた基板トラブルシューティング</title>
 
   <style>
@@ -45,7 +44,6 @@
     }
 
     /* ナビゲーション */
-
     .navbar {
       position: sticky;
       top: 0;
@@ -93,7 +91,6 @@
     }
 
     /* トップ */
-
     .hero {
       position: relative;
       overflow: hidden;
@@ -137,9 +134,9 @@
       border: 1px solid rgba(255,255,255,0.18);
       border-radius: 4px;
       padding: 5px 13px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       margin-bottom: 23px;
     }
 
@@ -160,6 +157,10 @@
       line-height: 2.1;
     }
 
+    .hero-description strong {
+      color: #ffffff;
+    }
+
     .hero-bottom {
       display: flex;
       align-items: center;
@@ -177,7 +178,6 @@
     }
 
     /* 目次 */
-
     .contents {
       background: #eaf0f7;
       border-bottom: 1px solid #dce4ed;
@@ -224,7 +224,6 @@
     }
 
     /* メインコンテンツ */
-
     main {
       max-width: 1000px;
       margin: auto;
@@ -315,7 +314,6 @@
     }
 
     /* 表 */
-
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -359,7 +357,6 @@
     }
 
     /* RTC構成図 */
-
     .flow-box {
       color: #234d78;
       background: #edf4fb;
@@ -377,7 +374,6 @@
     }
 
     /* ボタン */
-
     .button-group {
       display: flex;
       flex-wrap: wrap;
@@ -399,33 +395,30 @@
       font-size: 13px;
       font-weight: 650;
       text-decoration: none;
-      transition: 0.2s;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
     }
 
     .btn-link:hover {
       background: #1b5489;
       border-color: #1b5489;
+      transform: translateY(-2px);
     }
 
+    /* ソースコードボタン */
     .btn-link.secondary {
       color: white;
- 　　 background: #203e63;
-  　　border: 1px solid #203e63;
-  　　box-shadow: 0 3px 8px rgba(20, 43, 74, 0.15);
-}
-
-.btn-link.secondary:hover {
-  color: white;
-  background: #2875b9;
-  border-color: #2875b9;
+      background: #203e63;
+      border: 1px solid #203e63;
+      box-shadow: 0 3px 8px rgba(20, 43, 74, 0.15);
     }
 
     .btn-link.secondary:hover {
-      background: var(--blue-light);
+      color: white;
+      background: #2875b9;
+      border-color: #2875b9;
     }
 
     /* 資料スペース */
-
     .placeholder-box {
       min-height: 130px;
       margin-top: 10px;
@@ -435,7 +428,6 @@
     }
 
     /* フッター */
-
     footer {
       margin-top: 45px;
       padding: 29px 20px;
@@ -450,7 +442,6 @@
     }
 
     /* スマートフォン */
-
     @media (max-width: 800px) {
       .contents-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -542,7 +533,6 @@
   <nav class="navbar">
     <div class="nav-inner">
       <a href="#" class="brand">BOARD AI DIAGNOSIS</a>
-
       <div class="nav-links">
         <a href="#overview">作品概要</a>
         <a href="#version">バージョン</a>
@@ -557,12 +547,12 @@
   <!-- トップ -->
   <header class="hero">
     <div class="hero-inner">
-      <span class="hero-label">RT MIDDLEWARE CONTEST</span>
+      <span class="hero-label">RTミドルウェアコンテスト</span>
 
       <h1>AIを用いた基板トラブルシューティング</h1>
 
       <p class="hero-description">
-        <strong style="color:#ffffff;">「基板AI診断」</strong>は、動かない電子回路基板の写真を Google のGemini APIに送信し、不具合の原因候補や次に確認すべき手順を日本語で提示するRTミドルウェアシステムです。
+        <strong>「AIを用いた基板トラブルシューティング」</strong>は、動かない電子回路基板の写真を Google のGemini APIに送信し、不具合の原因候補や次に確認すべき手順を日本語で提示するRTミドルウェアシステムです。
       </p>
 
       <div class="hero-bottom">
