@@ -9,13 +9,14 @@
 
   <style>
     :root {
-      --navy: #172b4d;
-      --blue: #2563a6;
-      --blue-light: #edf4fb;
-      --text: #253247;
-      --muted: #68778b;
-      --border: #e3e9f0;
-      --background: #f7f9fc;
+      --navy: #142b4a;
+      --navy-light: #203e63;
+      --blue: #2875b9;
+      --blue-light: #eaf3fb;
+      --text: #26364a;
+      --muted: #66768a;
+      --border: #dce4ed;
+      --background: #f3f6fa;
       --white: #ffffff;
     }
 
@@ -25,19 +26,17 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 85px;
     }
 
     body {
       margin: 0;
-      font-family:
-        -apple-system, BlinkMacSystemFont,
-        "Helvetica Neue", Arial,
+      font-family: "Helvetica Neue", Arial,
         "Hiragino Kaku Gothic ProN",
         "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.8;
       color: var(--text);
       background: var(--background);
-      line-height: 1.8;
       letter-spacing: 0.015em;
     }
 
@@ -52,9 +51,9 @@
       top: 0;
       z-index: 100;
       height: 66px;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
     }
 
     .nav-inner {
@@ -71,18 +70,18 @@
       color: var(--navy);
       font-size: 15px;
       font-weight: 750;
+      letter-spacing: 0.05em;
       text-decoration: none;
-      letter-spacing: 0.04em;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 25px;
+      gap: 24px;
     }
 
     .nav-links a {
-      color: #59677a;
+      color: #586a80;
       font-size: 12px;
       font-weight: 600;
       text-decoration: none;
@@ -93,107 +92,183 @@
       color: var(--blue);
     }
 
-    /* メインビジュアル */
+    /* トップ */
 
     .hero {
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background:
+        radial-gradient(
+          circle at 85% 20%,
+          rgba(65, 126, 190, 0.22),
+          transparent 35%
+        ),
+        linear-gradient(120deg, #142b4a, #1b3b60);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      right: -120px;
+      bottom: -230px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 35px rgba(255,255,255,0.025),
+        0 0 0 75px rgba(255,255,255,0.025);
+      pointer-events: none;
     }
 
     .hero-inner {
+      position: relative;
+      z-index: 1;
       max-width: 1120px;
       margin: auto;
-      padding: 88px 28px 82px;
+      padding: 82px 28px 75px;
     }
 
     .hero-label {
       display: inline-block;
-      color: var(--blue);
-      background: var(--blue-light);
-      padding: 5px 13px;
+      color: #d9eaff;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
       border-radius: 4px;
+      padding: 5px 13px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      margin-bottom: 22px;
+      letter-spacing: 0.1em;
+      margin-bottom: 23px;
     }
 
     .hero h1 {
       max-width: 850px;
       margin: 0;
-      color: var(--navy);
-      font-size: clamp(30px, 5vw, 48px);
+      font-size: clamp(29px, 5vw, 46px);
       line-height: 1.45;
       font-weight: 750;
-      letter-spacing: 0.015em;
+      letter-spacing: 0.02em;
     }
 
     .hero-description {
-      max-width: 690px;
-      margin-top: 20px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 2;
+      max-width: 730px;
+      margin: 22px 0 0;
+      color: #d0dceb;
+      font-size: 14px;
+      line-height: 2.1;
     }
 
     .hero-bottom {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-top: 30px;
+      gap: 10px;
       flex-wrap: wrap;
+      margin-top: 29px;
     }
 
     .hero-tag {
-      color: #64748b;
-      font-size: 12px;
-      padding: 5px 11px;
-      border: 1px solid var(--border);
+      color: #d7e5f5;
+      border: 1px solid rgba(255,255,255,0.22);
       border-radius: 4px;
+      padding: 5px 11px;
+      font-size: 11px;
     }
 
-    /* コンテンツ */
+    /* 目次 */
+
+    .contents {
+      background: #eaf0f7;
+      border-bottom: 1px solid #dce4ed;
+    }
+
+    .contents-inner {
+      max-width: 1120px;
+      margin: auto;
+      padding: 25px 28px;
+    }
+
+    .contents-label {
+      color: #6b7d92;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
+    }
+
+    .contents-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 9px;
+    }
+
+    .contents-grid a {
+      display: block;
+      padding: 12px 9px;
+      background: white;
+      border: 1px solid #dce4ed;
+      border-radius: 5px;
+      color: #294867;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .contents-grid a:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    /* メインコンテンツ */
 
     main {
       max-width: 1000px;
-      margin: 0 auto;
-      padding: 55px 28px 30px;
+      margin: auto;
+      padding: 48px 28px 30px;
     }
 
-    .section {
-      background: var(--white);
+    section {
+      background: white;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 34px 38px;
-      margin-bottom: 24px;
+      border-radius: 7px;
+      padding: 32px 36px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(25, 50, 80, 0.035);
       scroll-margin-top: 85px;
     }
 
     .section-heading {
       display: flex;
-      align-items: flex-start;
-      gap: 17px;
-      margin-bottom: 25px;
+      align-items: center;
+      gap: 15px;
+      padding-bottom: 17px;
+      margin-bottom: 23px;
+      border-bottom: 1px solid var(--border);
     }
 
     .section-number {
-      color: var(--blue);
-      background: var(--blue-light);
-      width: 38px;
-      height: 38px;
+      width: 39px;
+      height: 39px;
       flex-shrink: 0;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
+      color: white;
+      background: var(--navy);
       border-radius: 5px;
       font-size: 13px;
       font-weight: 750;
+      letter-spacing: 0.04em;
     }
 
     h2 {
-      margin: 2px 0 0;
       color: var(--navy);
-      font-size: 21px;
+      margin: 0;
+      font-size: 20px;
       line-height: 1.5;
       font-weight: 750;
     }
@@ -201,7 +276,7 @@
     h3 {
       color: var(--navy);
       font-size: 16px;
-      margin: 30px 0 13px;
+      margin: 29px 0 13px;
       padding-left: 12px;
       border-left: 3px solid var(--blue);
     }
@@ -226,27 +301,27 @@
     }
 
     strong {
-      color: #1d3556;
+      color: #203d5e;
     }
 
     code {
-      background: #f0f3f7;
-      color: #35577c;
+      background: #edf2f7;
+      color: #315b83;
       padding: 2px 6px;
       border-radius: 4px;
       font-family: Consolas, Monaco, monospace;
-      font-size: 0.9em;
+      font-size: 0.92em;
       overflow-wrap: anywhere;
     }
 
-    /* テーブル */
+    /* 表 */
 
     .table-wrap {
       width: 100%;
       overflow-x: auto;
-      margin: 18px 0;
+      margin: 15px 0;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 5px;
     }
 
     table {
@@ -257,7 +332,7 @@
     }
 
     th, td {
-      padding: 14px 16px;
+      padding: 13px 15px;
       text-align: left;
       vertical-align: top;
       border-bottom: 1px solid var(--border);
@@ -268,26 +343,32 @@
     }
 
     th {
-      background: #f4f7fa;
-      color: #344b68;
-      font-weight: 700;
+      color: white;
+      background: var(--navy);
+      font-weight: 650;
       white-space: nowrap;
     }
 
     td {
       color: #526176;
+      background: white;
     }
 
-    /* システム構成 */
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* RTC構成図 */
 
     .flow-box {
-      background: #f4f7fb;
-      border: 1px solid #dce5ef;
-      border-radius: 6px;
-      padding: 19px 20px;
+      color: #234d78;
+      background: #edf4fb;
+      border: 1px solid #d4e3f1;
+      border-left: 4px solid var(--blue);
+      border-radius: 5px;
+      padding: 17px 20px;
       margin: 20px 0;
       text-align: center;
-      color: #294e76;
       font-family: Consolas, Monaco, monospace;
       font-size: 13px;
       font-weight: 700;
@@ -308,22 +389,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      min-height: 43px;
-      padding: 10px 18px;
-      background: var(--blue);
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 19px;
       color: white;
+      background: var(--blue);
       border: 1px solid var(--blue);
       border-radius: 5px;
       font-size: 13px;
       font-weight: 650;
       text-decoration: none;
-      transition: background 0.2s, border-color 0.2s;
+      transition: 0.2s;
     }
 
     .btn-link:hover {
-      background: #194d83;
-      border-color: #194d83;
+      background: #1b5489;
+      border-color: #1b5489;
     }
 
     .btn-link.secondary {
@@ -335,24 +416,24 @@
       background: var(--blue-light);
     }
 
-    /* 資料・動画の掲載スペース */
+    /* 資料スペース */
 
     .placeholder-box {
-      background: #fafbfd;
-      border: 1px dashed #cbd5e1;
-      border-radius: 6px;
-      min-height: 150px;
-      margin-top: 12px;
+      min-height: 130px;
+      margin-top: 10px;
+      background: #f7f9fc;
+      border: 1px dashed #b9c8d8;
+      border-radius: 5px;
     }
 
     /* フッター */
 
     footer {
       margin-top: 45px;
-      background: #172b4d;
-      color: #c3cede;
+      padding: 29px 20px;
+      color: #c5d1df;
+      background: var(--navy);
       text-align: center;
-      padding: 30px 20px;
       font-size: 12px;
     }
 
@@ -362,9 +443,9 @@
 
     /* スマートフォン */
 
-    @media (max-width: 700px) {
-      .nav-inner {
-        padding: 0 18px;
+    @media (max-width: 800px) {
+      .contents-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
 
       .nav-links {
@@ -379,34 +460,52 @@
       .nav-links a:nth-child(3) {
         display: none;
       }
+    }
+
+    @media (max-width: 600px) {
+      .nav-inner {
+        padding: 0 16px;
+      }
+
+      .brand {
+        font-size: 13px;
+      }
 
       .hero-inner {
-        padding: 60px 22px;
+        padding: 60px 21px;
       }
 
       .hero h1 {
-        font-size: 30px;
+        font-size: 29px;
       }
 
       .hero-description {
         font-size: 13px;
       }
 
-      main {
-        padding: 30px 14px 15px;
+      .contents-inner {
+        padding: 20px 16px;
       }
 
-      .section {
-        padding: 25px 19px;
-        margin-bottom: 16px;
+      .contents-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      main {
+        padding: 27px 13px 15px;
+      }
+
+      section {
+        padding: 24px 18px;
+        margin-bottom: 15px;
       }
 
       .section-heading {
-        gap: 12px;
+        gap: 11px;
       }
 
       h2 {
-        font-size: 18px;
+        font-size: 17px;
       }
 
       h3 {
@@ -414,8 +513,8 @@
       }
 
       .flow-box {
+        padding: 13px 10px;
         font-size: 11px;
-        padding: 14px 10px;
       }
 
       .button-group {
@@ -437,40 +536,55 @@
       <a href="#" class="brand">BOARD AI DIAGNOSIS</a>
 
       <div class="nav-links">
-        <a href="#overview">概要</a>
+        <a href="#overview">作品概要</a>
+        <a href="#version">バージョン</a>
         <a href="#environment">開発環境</a>
-        <a href="#rtc">システム構成</a>
+        <a href="#rtc">RTC</a>
         <a href="#documents">関連資料</a>
         <a href="#demo">デモ</a>
       </div>
     </div>
   </nav>
 
-  <!-- メインビジュアル -->
+  <!-- トップ -->
   <header class="hero">
     <div class="hero-inner">
-      <span class="hero-label">RT MIDDLEWARE CONTEST 2026</span>
+      <span class="hero-label">RT MIDDLEWARE CONTEST</span>
 
       <h1>AIを用いた基板トラブルシューティング</h1>
 
       <p class="hero-description">
-        AIによる電子回路基板の不具合原因分析と作業支援。
-        Gemini APIとRTミドルウェアを活用し、
-        基板の画像から不具合の原因候補や確認手順を提示するシステムを開発しました。
+        <strong style="color:#ffffff;">「基板AI診断」</strong>は、動かない電子回路基板の写真を Google のGemini APIに送信し、不具合の原因候補や次に確認すべき手順を日本語で提示するRTミドルウェアシステムです。
       </p>
 
       <div class="hero-bottom">
-        <span class="hero-tag">AI Diagnosis</span>
         <span class="hero-tag">OpenRTM-aist 2.1.0</span>
         <span class="hero-tag">Python</span>
+        <span class="hero-tag">Gemini API</span>
       </div>
     </div>
   </header>
 
+  <!-- 目次 -->
+  <div class="contents">
+    <div class="contents-inner">
+      <div class="contents-label">CONTENTS</div>
+
+      <div class="contents-grid">
+        <a href="#overview">01　作品概要</a>
+        <a href="#version">02　バージョン</a>
+        <a href="#environment">03　開発環境</a>
+        <a href="#rtc">04　RTC構成</a>
+        <a href="#documents">05　関連資料</a>
+        <a href="#demo">06　動作方法</a>
+      </div>
+    </div>
+  </div>
+
   <main>
 
     <!-- 1. 作品概要 -->
-    <section class="section" id="overview">
+    <section id="overview">
       <div class="section-heading">
         <div class="section-number">01</div>
         <h2>作品概要</h2>
@@ -504,7 +618,7 @@
     </section>
 
     <!-- 2. RTミドルウェア -->
-    <section class="section" id="version">
+    <section id="version">
       <div class="section-heading">
         <div class="section-number">02</div>
         <h2>使用したRTミドルウェアのバージョン</h2>
@@ -518,7 +632,7 @@
     </section>
 
     <!-- 3. 開発環境 -->
-    <section class="section" id="environment">
+    <section id="environment">
       <div class="section-heading">
         <div class="section-number">03</div>
         <h2>開発環境・開発言語・使用デバイス</h2>
@@ -560,7 +674,7 @@
     </section>
 
     <!-- 4. RTC -->
-    <section class="section" id="rtc">
+    <section id="rtc">
       <div class="section-heading">
         <div class="section-number">04</div>
         <h2>開発したRTC・再利用したコンポーネント</h2>
@@ -641,7 +755,7 @@
     </section>
 
     <!-- 5. 関連資料 -->
-    <section class="section" id="documents">
+    <section id="documents">
       <div class="section-heading">
         <div class="section-number">05</div>
         <h2>関連ドキュメント・発表スライド</h2>
@@ -652,16 +766,14 @@
            href="./基板AI診断_マニュアル.pdf"
            target="_blank"
            rel="noopener noreferrer">
-          ユーザーマニュアル（PDF）
-          <span>↗</span>
+          ユーザーマニュアル（PDF）を開く ↗
         </a>
 
         <a class="btn-link secondary"
            href="https://github.com/Asahi916/AI-"
            target="_blank"
            rel="noopener noreferrer">
-          ソースコード一式
-          <span>↗</span>
+          ソースコード一式 ↗
         </a>
       </div>
 
@@ -683,7 +795,7 @@
     </section>
 
     <!-- 6. 動作方法 -->
-    <section class="section" id="demo">
+    <section id="demo">
       <div class="section-heading">
         <div class="section-number">06</div>
         <h2>動作方法・デモ動画</h2>
