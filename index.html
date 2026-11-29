@@ -325,14 +325,15 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 14px;
       min-width: 540px;
+      line-height: 1.9;
     }
 
     th, td {
-      padding: 13px 15px;
+      padding: 15px 17px;
       text-align: left;
-      vertical-align: top;
+      vertical-align: middle;
       border-bottom: 1px solid var(--border);
     }
 
@@ -347,7 +348,6 @@
       white-space: nowrap;
     }
 
-    /* 表の文字を濃くして読みやすく */
     td {
       color: #26364a;
       background: white;
@@ -356,6 +356,61 @@
 
     tr:nth-child(even) td {
       background: #f1f4f8;
+    }
+
+    /* RTC一覧：文字を読みやすくし、名前はマーカー風に強調 */
+    .rtc-table {
+      table-layout: fixed;
+      min-width: 760px;
+    }
+
+    .rtc-table th:nth-child(1),
+    .rtc-table td:nth-child(1) {
+      width: 23%;
+    }
+
+    .rtc-table th:nth-child(2),
+    .rtc-table td:nth-child(2) {
+      width: 57%;
+    }
+
+    .rtc-table th:nth-child(3),
+    .rtc-table td:nth-child(3) {
+      width: 20%;
+    }
+
+    .rtc-table td {
+      color: #172b45;
+      font-size: 15px;
+      line-height: 1.9;
+      vertical-align: middle;
+    }
+
+    .rtc-table .component-cell {
+      vertical-align: middle;
+    }
+
+    .component-name {
+      display: inline;
+      padding: 0 2px 2px;
+      color: #173d66;
+      background: linear-gradient(
+        transparent 57%,
+        #d5e8f8 57%
+      );
+      font-family: Consolas, Monaco, monospace;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .rtc-table td:nth-child(3) code {
+      color: #173d66;
+      background: #e3edf7;
+      font-weight: 750;
     }
 
     /* RTC構成図 */
@@ -693,7 +748,7 @@
       <h3>新規開発したRTC</h3>
 
       <div class="table-wrap">
-        <table>
+        <table class="rtc-table">
           <tr>
             <th>コンポーネント名</th>
             <th>役割・機能</th>
@@ -701,7 +756,7 @@
           </tr>
 
           <tr>
-            <td><code>Camera_RTC.py</code></td>
+            <td class="component-cell"><span class="component-name">Camera_RTC.py</span></td>
             <td>
               基板写真の撮影（Webカメラ）または既存画像の選択、正常基板・回路図・部品画像や症状メモの入力、診断依頼の送信を行うGUIコンポーネント。
             </td>
@@ -712,7 +767,7 @@
           </tr>
 
           <tr>
-            <td><code>AIDiagnosis_RTC.py</code></td>
+            <td class="component-cell"><span class="component-name">AIDiagnosis_RTC.py</span></td>
             <td>
               受け取った画像パスと説明文をもとにGemini APIで異常解析を行い、怪しい箇所に赤枠・番号を描画した画像の作成とログ記録を行うコンポーネント。
             </td>
@@ -724,7 +779,7 @@
           </tr>
 
           <tr>
-            <td><code>Display_RTC.py</code></td>
+            <td class="component-cell"><span class="component-name">Display_RTC.py</span></td>
             <td>
               診断の経過と結果（「まとめ」「詳細」切替）、赤枠付き写真の別ウィンドウ表示、診断の当たり外れ評価の記録・一致率集計を行うGUIコンポーネント。
             </td>
