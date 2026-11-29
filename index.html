@@ -5,163 +5,425 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>AIを用いた基板トラブルシューティング - RTミドルウェアコンテスト</title>
+  <title>AIを用いた基板トラブルシューティング</title>
 
   <style>
-    body {
-      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-      line-height: 1.7;
-      color: #333;
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 20px;
-      background-color: #f4f7f9;
+    :root {
+      --navy: #172b4d;
+      --blue: #2563a6;
+      --blue-light: #edf4fb;
+      --text: #253247;
+      --muted: #68778b;
+      --border: #e3e9f0;
+      --background: #f7f9fc;
+      --white: #ffffff;
     }
 
-    header {
-      background-color: #005bab;
-      color: #fff;
-      padding: 32px 20px;
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        -apple-system, BlinkMacSystemFont,
+        "Helvetica Neue", Arial,
+        "Hiragino Kaku Gothic ProN",
+        "Hiragino Sans", Meiryo, sans-serif;
+      color: var(--text);
+      background: var(--background);
+      line-height: 1.8;
+      letter-spacing: 0.015em;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ナビゲーション */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 66px;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      height: 100%;
+      margin: auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 750;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: #59677a;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    /* メインビジュアル */
+
+    .hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: auto;
+      padding: 88px 28px 82px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 5px 13px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.45;
+      font-weight: 750;
+      letter-spacing: 0.015em;
+    }
+
+    .hero-description {
+      max-width: 690px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .hero-tag {
+      color: #64748b;
+      font-size: 12px;
+      padding: 5px 11px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    /* コンテンツ */
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 55px 28px 30px;
+    }
+
+    .section {
+      background: var(--white);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      text-align: center;
+      padding: 34px 38px;
+      margin-bottom: 24px;
+      scroll-margin-top: 85px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 17px;
       margin-bottom: 25px;
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 1.8em;
-    }
-
-    header p {
-      margin: 10px 0 0;
-      font-size: 0.95em;
-      opacity: 0.9;
-    }
-
-    section {
-      background: #fff;
-      padding: 22px 26px;
-      margin-bottom: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    .section-number {
+      color: var(--blue);
+      background: var(--blue-light);
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 750;
     }
 
     h2 {
-      color: #005bab;
-      border-bottom: 2px solid #005bab;
-      padding-bottom: 6px;
-      margin-top: 0;
-      font-size: 1.3em;
+      margin: 2px 0 0;
+      color: var(--navy);
+      font-size: 21px;
+      line-height: 1.5;
+      font-weight: 750;
     }
 
     h3 {
-      font-size: 1.08em;
-      margin-top: 18px;
-      margin-bottom: 8px;
-      color: #222;
+      color: var(--navy);
+      font-size: 16px;
+      margin: 30px 0 13px;
+      padding-left: 12px;
+      border-left: 3px solid var(--blue);
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 15px;
     }
 
     ul, ol {
-      padding-left: 22px;
+      padding-left: 23px;
+      margin: 15px 0;
     }
 
     li {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      padding-left: 3px;
+    }
+
+    li::marker {
+      color: var(--blue);
+    }
+
+    strong {
+      color: #1d3556;
     }
 
     code {
-      background-color: #eef2f6;
+      background: #f0f3f7;
+      color: #35577c;
       padding: 2px 6px;
       border-radius: 4px;
       font-family: Consolas, Monaco, monospace;
-      font-size: 0.95em;
-      color: #d63384;
+      font-size: 0.9em;
+      overflow-wrap: anywhere;
+    }
+
+    /* テーブル */
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 12px 0;
-      font-size: 0.95em;
+      font-size: 13px;
+      min-width: 540px;
     }
 
     th, td {
-      border: 1px solid #d1d9e0;
-      padding: 10px 12px;
+      padding: 14px 16px;
       text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
     }
 
     th {
-      background-color: #f0f4f8;
-      color: #1e293b;
-      font-weight: bold;
+      background: #f4f7fa;
+      color: #344b68;
+      font-weight: 700;
+      white-space: nowrap;
     }
+
+    td {
+      color: #526176;
+    }
+
+    /* システム構成 */
 
     .flow-box {
-      background-color: #eef6ff;
-      border-left: 4px solid #005bab;
-      padding: 12px 16px;
-      font-weight: bold;
-      margin: 12px 0;
+      background: #f4f7fb;
+      border: 1px solid #dce5ef;
+      border-radius: 6px;
+      padding: 19px 20px;
+      margin: 20px 0;
       text-align: center;
+      color: #294e76;
       font-family: Consolas, Monaco, monospace;
-      overflow-x: auto;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 2.2;
+      overflow-wrap: anywhere;
     }
 
-    .placeholder-box {
-      background-color: #f8fafc;
-      border: 2px dashed #cbd5e1;
-      border-radius: 6px;
-      min-height: 120px;
-      margin-top: 8px;
+    /* ボタン */
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
     }
 
     .btn-link {
-      display: inline-block;
-      background-color: #005bab;
-      color: #fff;
-      padding: 9px 16px;
-      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 43px;
+      padding: 10px 18px;
+      background: var(--blue);
+      color: white;
+      border: 1px solid var(--blue);
       border-radius: 5px;
-      font-weight: bold;
-      margin-right: 10px;
-      margin-top: 5px;
+      font-size: 13px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
     }
 
     .btn-link:hover {
-      background-color: #004482;
+      background: #194d83;
+      border-color: #194d83;
     }
+
+    .btn-link.secondary {
+      color: var(--blue);
+      background: white;
+    }
+
+    .btn-link.secondary:hover {
+      background: var(--blue-light);
+    }
+
+    /* 資料・動画の掲載スペース */
+
+    .placeholder-box {
+      background: #fafbfd;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      min-height: 150px;
+      margin-top: 12px;
+    }
+
+    /* フッター */
 
     footer {
+      margin-top: 45px;
+      background: #172b4d;
+      color: #c3cede;
       text-align: center;
-      font-size: 0.85em;
-      color: #666;
-      margin-top: 30px;
+      padding: 30px 20px;
+      font-size: 12px;
     }
 
-    @media (max-width: 600px) {
-      body {
-        padding: 10px;
+    footer p {
+      margin: 0;
+    }
+
+    /* スマートフォン */
+
+    @media (max-width: 700px) {
+      .nav-inner {
+        padding: 0 18px;
       }
 
-      section {
-        padding: 18px 15px;
+      .nav-links {
+        gap: 13px;
       }
 
-      header h1 {
-        font-size: 1.4em;
+      .nav-links a {
+        font-size: 10px;
       }
 
-      table {
-        font-size: 0.82em;
+      .nav-links a:nth-child(2),
+      .nav-links a:nth-child(3) {
+        display: none;
       }
 
-      th, td {
-        padding: 7px;
+      .hero-inner {
+        padding: 60px 22px;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .hero-description {
+        font-size: 13px;
+      }
+
+      main {
+        padding: 30px 14px 15px;
+      }
+
+      .section {
+        padding: 25px 19px;
+        margin-bottom: 16px;
+      }
+
+      .section-heading {
+        gap: 12px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      h3 {
+        font-size: 15px;
+      }
+
+      .flow-box {
+        font-size: 11px;
+        padding: 14px 10px;
+      }
+
+      .button-group {
+        flex-direction: column;
       }
 
       .btn-link {
-        margin-bottom: 8px;
+        width: 100%;
       }
     }
   </style>
@@ -169,229 +431,294 @@
 
 <body>
 
-  <header>
-    <h1>基板AI診断（AIを用いた基板トラブルシューティング）</h1>
-    <p>RTミドルウェアコンテスト 応募作品</p>
+  <!-- ナビゲーション -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">BOARD AI DIAGNOSIS</a>
+
+      <div class="nav-links">
+        <a href="#overview">概要</a>
+        <a href="#environment">開発環境</a>
+        <a href="#rtc">システム構成</a>
+        <a href="#documents">関連資料</a>
+        <a href="#demo">デモ</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- メインビジュアル -->
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="hero-label">RT MIDDLEWARE CONTEST 2026</span>
+
+      <h1>AIを用いた基板トラブルシューティング</h1>
+
+      <p class="hero-description">
+        AIによる電子回路基板の不具合原因分析と作業支援。
+        Gemini APIとRTミドルウェアを活用し、
+        基板の画像から不具合の原因候補や確認手順を提示するシステムを開発しました。
+      </p>
+
+      <div class="hero-bottom">
+        <span class="hero-tag">AI Diagnosis</span>
+        <span class="hero-tag">OpenRTM-aist 2.1.0</span>
+        <span class="hero-tag">Python</span>
+      </div>
+    </div>
   </header>
 
-  <section>
-    <h2>1. 作品概要</h2>
+  <main>
 
-    <p>
-      <strong>「基板AI診断」</strong>は、動かない電子回路基板の写真を Google のGemini APIに送信し、不具合の原因候補や次に確認すべき手順を日本語で提示するRTミドルウェアシステムです。
-    </p>
+    <!-- 1. 作品概要 -->
+    <section class="section" id="overview">
+      <div class="section-heading">
+        <div class="section-number">01</div>
+        <h2>作品概要</h2>
+      </div>
 
-    <ul>
-      <li>
-        <strong>視覚的な原因特定：</strong>
-        診断結果は「まとめ」と「詳細」で表示し、異常が疑われる箇所は基板写真の上に赤い枠と番号で分かりやすく示します。
-      </li>
+      <p>
+        <strong>「基板AI診断」</strong>は、動かない電子回路基板の写真を Google のGemini APIに送信し、不具合の原因候補や次に確認すべき手順を日本語で提示するRTミドルウェアシステムです。
+      </p>
 
-      <li>
-        <strong>多角的な手がかりの入力：</strong>
-        故障基板の写真だけでなく、正常な基板の写真・回路図・使用部品の写真や症状メモを添えることで診断精度を高められます。
-      </li>
+      <ul>
+        <li>
+          <strong>視覚的な原因特定：</strong>
+          診断結果は「まとめ」と「詳細」で表示し、異常が疑われる箇所は基板写真の上に赤い枠と番号で分かりやすく示します。
+        </li>
 
-      <li>
-        <strong>診断履歴と一致率の記録：</strong>
-        診断ごとに結果と画像を自動保存し、後から「当たり・外れ」を入力してAI診断の一致率を集計・確認できます。
-      </li>
+        <li>
+          <strong>多角的な手がかりの入力：</strong>
+          故障基板の写真だけでなく、正常な基板の写真・回路図・使用部品の写真や症状メモを添えることで診断精度を高められます。
+        </li>
 
-      <li>
-        <strong>ワンクリック起動：</strong>
-        専用ランチャー（<code>Launcher.py</code>）により、ネームサーバーと3つのRTCの起動・ポート接続・アクティブ化・停止を自動で行えます。
-      </li>
-    </ul>
-  </section>
+        <li>
+          <strong>診断履歴と一致率の記録：</strong>
+          診断ごとに結果と画像を自動保存し、後から「当たり・外れ」を入力してAI診断の一致率を集計・確認できます。
+        </li>
 
-  <section>
-    <h2>2. 使用したRTミドルウェアのバージョン</h2>
+        <li>
+          <strong>ワンクリック起動：</strong>
+          専用ランチャー（<code>Launcher.py</code>）により、ネームサーバーと3つのRTCの起動・ポート接続・アクティブ化・停止を自動で行えます。
+        </li>
+      </ul>
+    </section>
 
-    <ul>
-      <li>
-        <strong>OpenRTM-aist 2.1.0</strong>（Windows 64bit版 / Python）
-      </li>
-    </ul>
-  </section>
+    <!-- 2. RTミドルウェア -->
+    <section class="section" id="version">
+      <div class="section-heading">
+        <div class="section-number">02</div>
+        <h2>使用したRTミドルウェアのバージョン</h2>
+      </div>
 
-  <section>
-    <h2>3. 開発環境・開発言語・使用デバイス</h2>
+      <ul>
+        <li>
+          <strong>OpenRTM-aist 2.1.0</strong>（Windows 64bit版 / Python）
+        </li>
+      </ul>
+    </section>
 
-    <table>
-      <tr>
-        <th>項目</th>
-        <th>内容</th>
-      </tr>
+    <!-- 3. 開発環境 -->
+    <section class="section" id="environment">
+      <div class="section-heading">
+        <div class="section-number">03</div>
+        <h2>開発環境・開発言語・使用デバイス</h2>
+      </div>
 
-      <tr>
-        <td><strong>OS</strong></td>
-        <td>Windows 11（64bit）</td>
-      </tr>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>項目</th>
+            <th>内容</th>
+          </tr>
 
-      <tr>
-        <td><strong>開発言語</strong></td>
-        <td>Python 3.14.6（GUI：tkinter、起動スクリプト：Windows Batch）</td>
-      </tr>
+          <tr>
+            <td><strong>OS</strong></td>
+            <td>Windows 11（64bit）</td>
+          </tr>
 
-      <tr>
-        <td><strong>使用ライブラリ</strong></td>
-        <td><code>opencv-python</code>、<code>google-genai</code>、<code>pillow</code></td>
-      </tr>
+          <tr>
+            <td><strong>開発言語</strong></td>
+            <td>Python 3.14.6（GUI：tkinter、起動スクリプト：Windows Batch）</td>
+          </tr>
 
-      <tr>
-        <td><strong>外部API</strong></td>
-        <td>Google Gemini API（要APIキー）</td>
-      </tr>
+          <tr>
+            <td><strong>使用ライブラリ</strong></td>
+            <td><code>opencv-python</code>、<code>google-genai</code>、<code>pillow</code></td>
+          </tr>
 
-      <tr>
-        <td><strong>使用デバイス</strong></td>
-        <td>Windows PC、Webカメラ（PC内蔵カメラまたはUSBカメラ）、診断対象の電子回路基板</td>
-      </tr>
-    </table>
-  </section>
+          <tr>
+            <td><strong>外部API</strong></td>
+            <td>Google Gemini API（要APIキー）</td>
+          </tr>
 
-  <section>
-    <h2>4. 開発したRTC・再利用したコンポーネント</h2>
+          <tr>
+            <td><strong>使用デバイス</strong></td>
+            <td>Windows PC、Webカメラ（PC内蔵カメラまたはUSBカメラ）、診断対象の電子回路基板</td>
+          </tr>
+        </table>
+      </div>
+    </section>
 
-    <p>
-      本システムは、機能を役割ごとに分離した3つのRTコンポーネント（RTC）と、それらを一括制御するランチャーで構成されています。
-    </p>
+    <!-- 4. RTC -->
+    <section class="section" id="rtc">
+      <div class="section-heading">
+        <div class="section-number">04</div>
+        <h2>開発したRTC・再利用したコンポーネント</h2>
+      </div>
 
-    <div class="flow-box">
-      Camera_RTC（入力） ──[TimedString]──▶
-      AIDiagnosis_RTC（AI診断） ──[TimedString]──▶
-      Display_RTC（結果表示）
-    </div>
+      <p>
+        本システムは、機能を役割ごとに分離した3つのRTコンポーネント（RTC）と、それらを一括制御するランチャーで構成されています。
+      </p>
 
-    <h3>新規開発したRTC</h3>
+      <div class="flow-box">
+        Camera_RTC（入力） ──[TimedString]──▶
+        AIDiagnosis_RTC（AI診断） ──[TimedString]──▶
+        Display_RTC（結果表示）
+      </div>
 
-    <table>
-      <tr>
-        <th>コンポーネント名</th>
-        <th>役割・機能</th>
-        <th>ポート仕様</th>
-      </tr>
+      <h3>新規開発したRTC</h3>
 
-      <tr>
-        <td><code>Camera_RTC.py</code></td>
-        <td>
-          基板写真の撮影（Webカメラ）または既存画像の選択、正常基板・回路図・部品画像や症状メモの入力、診断依頼の送信を行うGUIコンポーネント。
-        </td>
-        <td>
-          OutPort: <code>request_out</code><br>
-          (TimedString / JSON形式)
-        </td>
-      </tr>
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>コンポーネント名</th>
+            <th>役割・機能</th>
+            <th>ポート仕様</th>
+          </tr>
 
-      <tr>
-        <td><code>AIDiagnosis_RTC.py</code></td>
-        <td>
-          受け取った画像パスと説明文をもとにGemini APIで異常解析を行い、怪しい箇所に赤枠・番号を描画した画像の作成とログ記録を行うコンポーネント。
-        </td>
-        <td>
-          InPort: <code>request_in</code><br>
-          OutPort: <code>result_out</code><br>
-          (TimedString / JSON形式)
-        </td>
-      </tr>
+          <tr>
+            <td><code>Camera_RTC.py</code></td>
+            <td>
+              基板写真の撮影（Webカメラ）または既存画像の選択、正常基板・回路図・部品画像や症状メモの入力、診断依頼の送信を行うGUIコンポーネント。
+            </td>
+            <td>
+              OutPort: <code>request_out</code><br>
+              (TimedString / JSON形式)
+            </td>
+          </tr>
 
-      <tr>
-        <td><code>Display_RTC.py</code></td>
-        <td>
-          診断の経過と結果（「まとめ」「詳細」切替）、赤枠付き写真の別ウィンドウ表示、診断の当たり外れ評価の記録・一致率集計を行うGUIコンポーネント。
-        </td>
-        <td>
-          InPort: <code>result_in</code><br>
-          (TimedString / JSON形式)
-        </td>
-      </tr>
-    </table>
+          <tr>
+            <td><code>AIDiagnosis_RTC.py</code></td>
+            <td>
+              受け取った画像パスと説明文をもとにGemini APIで異常解析を行い、怪しい箇所に赤枠・番号を描画した画像の作成とログ記録を行うコンポーネント。
+            </td>
+            <td>
+              InPort: <code>request_in</code><br>
+              OutPort: <code>result_out</code><br>
+              (TimedString / JSON形式)
+            </td>
+          </tr>
 
-    <h3>起動・制御プログラム</h3>
+          <tr>
+            <td><code>Display_RTC.py</code></td>
+            <td>
+              診断の経過と結果（「まとめ」「詳細」切替）、赤枠付き写真の別ウィンドウ表示、診断の当たり外れ評価の記録・一致率集計を行うGUIコンポーネント。
+            </td>
+            <td>
+              InPort: <code>result_in</code><br>
+              (TimedString / JSON形式)
+            </td>
+          </tr>
+        </table>
+      </div>
 
-    <ul>
-      <li>
-        <code>Launcher.py</code> / <code>Start_BoardAI.bat</code>：
-        環境チェック、ネームサーバー（omniNames）および3つのRTCの自動起動・ポート接続・アクティブ化・一括停止を行うランチャー。
-      </li>
-    </ul>
+      <h3>起動・制御プログラム</h3>
 
-    <h3>再利用したコンポーネント</h3>
+      <ul>
+        <li>
+          <code>Launcher.py</code> / <code>Start_BoardAI.bat</code>：
+          環境チェック、ネームサーバー（omniNames）および3つのRTCの自動起動・ポート接続・アクティブ化・一括停止を行うランチャー。
+        </li>
+      </ul>
 
-    <ul>
-      <li>
-        なし（すべてのRTCおよびランチャーをPythonで新規開発しています）
-      </li>
-    </ul>
-  </section>
+      <h3>再利用したコンポーネント</h3>
 
-  <section>
-    <h2>5. 関連ドキュメント・発表スライド</h2>
+      <ul>
+        <li>
+          なし（すべてのRTCおよびランチャーをPythonで新規開発しています）
+        </li>
+      </ul>
+    </section>
 
-    <p>
-      <a class="btn-link"
-         href="./基板AI診断_マニュアル.pdf"
-         target="_blank"
-         rel="noopener noreferrer">
-        ユーザーマニュアル（PDF）を開く
-      </a>
+    <!-- 5. 関連資料 -->
+    <section class="section" id="documents">
+      <div class="section-heading">
+        <div class="section-number">05</div>
+        <h2>関連ドキュメント・発表スライド</h2>
+      </div>
 
-      <a class="btn-link"
-         href="https://github.com/Asahi916/AI-"
-         target="_blank"
-         rel="noopener noreferrer">
-        ソースコード）
-      </a>
-    </p>
+      <div class="button-group">
+        <a class="btn-link"
+           href="./基板AI診断_マニュアル.pdf"
+           target="_blank"
+           rel="noopener noreferrer">
+          ユーザーマニュアル（PDF）
+          <span>↗</span>
+        </a>
 
-    <ul>
-      <li>
-        <strong>ユーザーマニュアル（<code>基板AI診断_マニュアル.pdf</code>）：</strong>
-        インストール手順、APIキー設定、各画面の操作方法、トラブルシューティング、ポート仕様を記載した全25ページのマニュアルです。
-      </li>
+        <a class="btn-link secondary"
+           href="https://github.com/Asahi916/AI-"
+           target="_blank"
+           rel="noopener noreferrer">
+          ソースコード一式
+          <span>↗</span>
+        </a>
+      </div>
 
-      <li>
-        <strong>ソースコード一式：</strong>
-        リポジトリ内の <code>Start_BoardAI.bat</code> および各 <code>.py</code> ファイルからダウンロード可能です。
-      </li>
-    </ul>
+      <ul>
+        <li>
+          <strong>ユーザーマニュアル（<code>基板AI診断_マニュアル.pdf</code>）：</strong>
+          インストール手順、APIキー設定、各画面の操作方法、トラブルシューティング、ポート仕様を記載した全25ページのマニュアルです。
+        </li>
 
-    <h3>発表スライド</h3>
+        <li>
+          <strong>ソースコード一式：</strong>
+          リポジトリ内の <code>Start_BoardAI.bat</code> および各 <code>.py</code> ファイルからダウンロード可能です。
+        </li>
+      </ul>
 
-    <div class="placeholder-box"></div>
-  </section>
+      <h3>発表スライド</h3>
 
-  <section>
-    <h2>6. 動作方法・デモ動画</h2>
+      <div class="placeholder-box"></div>
+    </section>
 
-    <h3>動作方法（クイックスタート）</h3>
+    <!-- 6. 動作方法 -->
+    <section class="section" id="demo">
+      <div class="section-heading">
+        <div class="section-number">06</div>
+        <h2>動作方法・デモ動画</h2>
+      </div>
 
-    <ol>
-      <li>
-        <strong>事前準備：</strong>
-        Python 3、OpenRTM-aist 2.1.0、および必要ライブラリ（<code>pip install opencv-python google-genai pillow</code>）をインストールし、Google AI StudioでGemini APIキーを取得します。
-      </li>
+      <h3>動作方法（クイックスタート）</h3>
 
-      <li>
-        <strong>起動：</strong>
-        リポジトリのファイル一式を展開したフォルダ（例：<code>C:\board_ai\</code>）内の <code>Start_BoardAI.bat</code> をダブルクリックします。
-      </li>
+      <ol>
+        <li>
+          <strong>事前準備：</strong>
+          Python 3、OpenRTM-aist 2.1.0、および必要ライブラリ（<code>pip install opencv-python google-genai pillow</code>）をインストールし、Google AI StudioでGemini APIキーを取得します。
+        </li>
 
-      <li>
-        <strong>システム開始：</strong>
-        ランチャー画面で「Gemini APIキー」を入力して「開始」を押すと、3つのRTCが自動で起動・接続・アクティブ化されます。
-      </li>
+        <li>
+          <strong>起動：</strong>
+          リポジトリのファイル一式を展開したフォルダ（例：<code>C:\board_ai\</code>）内の <code>Start_BoardAI.bat</code> をダブルクリックします。
+        </li>
 
-      <li>
-        <strong>診断実行：</strong>
-        <code>Camera_RTC</code> で基板の写真を撮影または選択し、「診断へ送る」を押すと、10〜60秒ほどで <code>Display_RTC</code> に診断結果と赤枠付きの箇所表示が現れます（詳細はユーザーマニュアル参照）。
-      </li>
-    </ol>
+        <li>
+          <strong>システム開始：</strong>
+          ランチャー画面で「Gemini APIキー」を入力して「開始」を押すと、3つのRTCが自動で起動・接続・アクティブ化されます。
+        </li>
 
-    <h3>デモ動画</h3>
+        <li>
+          <strong>診断実行：</strong>
+          <code>Camera_RTC</code> で基板の写真を撮影または選択し、「診断へ送る」を押すと、10〜60秒ほどで <code>Display_RTC</code> に診断結果と赤枠付きの箇所表示が現れます（詳細はユーザーマニュアル参照）。
+        </li>
+      </ol>
 
-    <div class="placeholder-box"></div>
-  </section>
+      <h3>デモ動画</h3>
+
+      <div class="placeholder-box"></div>
+    </section>
+
+  </main>
 
   <footer>
     <p>
