@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -19,9 +18,7 @@
       --white: #ffffff;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
@@ -39,9 +36,7 @@
       letter-spacing: 0.015em;
     }
 
-    a {
-      color: inherit;
-    }
+    a { color: inherit; }
 
     /* ナビゲーション */
     .navbar {
@@ -86,9 +81,7 @@
       transition: color 0.2s;
     }
 
-    .nav-links a:hover {
-      color: var(--blue);
-    }
+    .nav-links a:hover { color: var(--blue); }
 
     /* トップ */
     .hero {
@@ -157,9 +150,7 @@
       line-height: 2.1;
     }
 
-    .hero-description strong {
-      color: #ffffff;
-    }
+    .hero-description strong { color: #ffffff; }
 
     .hero-bottom {
       display: flex;
@@ -199,7 +190,7 @@
 
     .contents-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 9px;
     }
 
@@ -295,13 +286,9 @@
       padding-left: 3px;
     }
 
-    li::marker {
-      color: var(--blue);
-    }
+    li::marker { color: var(--blue); }
 
-    strong {
-      color: #203d5e;
-    }
+    strong { color: #203d5e; }
 
     code {
       background: #edf2f7;
@@ -337,9 +324,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    tr:last-child td {
-      border-bottom: none;
-    }
+    tr:last-child td { border-bottom: none; }
 
     th {
       color: white;
@@ -354,9 +339,7 @@
       font-weight: 500;
     }
 
-    tr:nth-child(even) td {
-      background: #f1f4f8;
-    }
+    tr:nth-child(even) td { background: #f1f4f8; }
 
     /* RTC一覧 */
     .rtc-table {
@@ -365,19 +348,13 @@
     }
 
     .rtc-table th:nth-child(1),
-    .rtc-table td:nth-child(1) {
-      width: 23%;
-    }
+    .rtc-table td:nth-child(1) { width: 23%; }
 
     .rtc-table th:nth-child(2),
-    .rtc-table td:nth-child(2) {
-      width: 57%;
-    }
+    .rtc-table td:nth-child(2) { width: 57%; }
 
     .rtc-table th:nth-child(3),
-    .rtc-table td:nth-child(3) {
-      width: 20%;
-    }
+    .rtc-table td:nth-child(3) { width: 20%; }
 
     .rtc-table td {
       color: #172b45;
@@ -386,9 +363,7 @@
       vertical-align: middle;
     }
 
-    .rtc-table .component-cell {
-      vertical-align: middle;
-    }
+    .rtc-table .component-cell { vertical-align: middle; }
 
     .component-name {
       display: inline;
@@ -493,9 +468,7 @@
     }
 
     /* デモ動画 */
-    .video-item {
-      margin: 25px 0 35px;
-    }
+    .video-item { margin: 25px 0 35px; }
 
     .video-item h4 {
       color: var(--navy);
@@ -520,9 +493,7 @@
       border: 0;
     }
 
-    .video-item .button-group {
-      margin-top: 12px;
-    }
+    .video-item .button-group { margin-top: 12px; }
 
     /* フッター */
     footer {
@@ -534,96 +505,58 @@
       font-size: 12px;
     }
 
-    footer p {
-      margin: 0;
-    }
+    footer p { margin: 0; }
 
     /* スマートフォン */
     @media (max-width: 800px) {
-      .contents-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .contents-grid { grid-template-columns: repeat(3, 1fr); }
 
-      .nav-links {
-        gap: 13px;
-      }
+      .nav-links { gap: 13px; }
 
-      .nav-links a {
-        font-size: 10px;
-      }
+      .nav-links a { font-size: 10px; }
 
       .nav-links a:nth-child(2),
-      .nav-links a:nth-child(3) {
-        display: none;
-      }
+      .nav-links a:nth-child(3) { display: none; }
     }
 
     @media (max-width: 600px) {
-      .nav-inner {
-        padding: 0 16px;
-      }
+      .nav-inner { padding: 0 16px; }
 
-      .brand {
-        font-size: 13px;
-      }
+      .brand { font-size: 13px; }
 
-      .hero-inner {
-        padding: 60px 21px;
-      }
+      .hero-inner { padding: 60px 21px; }
 
-      .hero h1 {
-        font-size: 29px;
-      }
+      .hero h1 { font-size: 29px; }
 
-      .hero-description {
-        font-size: 13px;
-      }
+      .hero-description { font-size: 13px; }
 
-      .contents-inner {
-        padding: 20px 16px;
-      }
+      .contents-inner { padding: 20px 16px; }
 
-      .contents-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .contents-grid { grid-template-columns: repeat(2, 1fr); }
 
-      main {
-        padding: 27px 13px 15px;
-      }
+      main { padding: 27px 13px 15px; }
 
       section {
         padding: 24px 18px;
         margin-bottom: 15px;
       }
 
-      .section-heading {
-        gap: 11px;
-      }
+      .section-heading { gap: 11px; }
 
-      h2 {
-        font-size: 17px;
-      }
+      h2 { font-size: 17px; }
 
-      h3 {
-        font-size: 15px;
-      }
+      h3 { font-size: 15px; }
 
       .flow-box {
         padding: 13px 10px;
         font-size: 11px;
       }
 
-      .pdf-viewer {
-        height: 500px;
-      }
+      .pdf-viewer { height: 500px; }
 
-      .button-group {
-        flex-direction: column;
-      }
+      .button-group { flex-direction: column; }
 
-      .btn-link {
-        width: 100%;
-      }
+      .btn-link { width: 100%; }
     }
   </style>
 </head>
@@ -636,6 +569,7 @@
       <a href="#" class="brand">AIを用いた基板トラブルシューティング</a>
       <div class="nav-links">
         <a href="#overview">作品概要</a>
+        <a href="#improvements">改良内容</a>
         <a href="#version">バージョン</a>
         <a href="#environment">開発環境</a>
         <a href="#rtc">RTC</a>
@@ -671,11 +605,12 @@
 
       <div class="contents-grid">
         <a href="#overview">01　作品概要</a>
-        <a href="#version">02　バージョン</a>
-        <a href="#environment">03　開発環境</a>
-        <a href="#rtc">04　RTC構成</a>
-        <a href="#documents">05　関連資料</a>
-        <a href="#demo">06　動作方法</a>
+        <a href="#improvements">02　改良内容</a>
+        <a href="#version">03　バージョン</a>
+        <a href="#environment">04　開発環境</a>
+        <a href="#rtc">05　RTC構成</a>
+        <a href="#documents">06　関連資料</a>
+        <a href="#demo">07　動作方法</a>
       </div>
     </div>
   </div>
@@ -716,10 +651,93 @@
       </ul>
     </section>
 
-    <!-- 2. RTミドルウェア -->
-    <section id="version">
+    <!-- 2. 改良内容 -->
+    <section id="improvements">
       <div class="section-heading">
         <div class="section-number">02</div>
+        <h2>審査員コメントを受けた改良内容</h2>
+      </div>
+
+      <p>
+        審査員からいただいたご指摘・ご提案をもとに、ソフトウェアの構成や処理方法を見直しました。
+        主な変更点は以下のとおりです。
+      </p>
+
+      <h3>Launcher.py の処理を見直し</h3>
+      <ul>
+        <li>
+          RTCの接続・アクティブ化・状態確認に、OpenRTM-aistの
+          <code>CORBA_RTCUtil</code> APIを利用するよう変更しました。
+          これにより、ネームサーバーの操作などを自前で記述していた部分を整理しました。
+        </li>
+        <li>
+          RTCの終了については、<code>CORBA_RTCUtil</code>に対応する関数がないため、
+          RTCの <code>exit</code> を直接呼び出しています。
+        </li>
+        <li>
+          <code>rtctree</code> は Python 3.14 での動作を確認できなかったため、採用していません。
+        </li>
+      </ul>
+
+      <h3>Gemini API の再試行処理を変更</h3>
+      <ul>
+        <li>
+          <code>google-genai</code> の <code>HttpRetryOptions</code> を利用し、
+          API通信に失敗した場合の再試行処理をライブラリの機能で行うようにしました。
+        </li>
+        <li>
+          モデルを順に切り替える処理は、従来どおりの方法を維持しています。
+        </li>
+      </ul>
+
+      <h3>RTC内部の状態管理を改善</h3>
+      <ul>
+        <li>
+          3つのRTCで使用していたグローバル変数 <code>BRIDGE</code> を、
+          RTCごとのメンバ変数に変更しました。
+        </li>
+        <li>
+          これにより、同じプロセス内で <code>AIDiagnosis_RTC</code> を複数起動した場合にも、
+          RTCごとの状態が混在しにくい構成にしました。
+        </li>
+      </ul>
+
+      <h3>JSONデータの仕様と再利用性を整理</h3>
+      <ul>
+        <li>
+          データポートで送受信するJSONにバージョンを示す項目を追加しました。
+        </li>
+        <li>
+          データの種類ごとに含める項目を定め、JSONの構造を文書にまとめました。
+        </li>
+        <li>
+          入力側は、画像ファイルのパスを <code>TimedString</code> で送信するRTCと、
+          同じPC上で接続できます。画像1枚のパス文字列だけでも受け付けられます。
+        </li>
+        <li>
+          出力側は、文書化したJSON形式を読み取るRTCと接続できます。
+          ただし、<code>TimedString</code> では日本語をそのまま扱えないため、
+          日本語を変換したJSONを送信しています。文字列をそのまま利用するRTCでは、
+          JSONを読み取る処理が必要です。
+        </li>
+      </ul>
+
+      <div class="flow-box">
+        現時点の制約：画像ファイルのパスを受け渡す方式のため、
+        AIDiagnosis_RTCを他のRTCと別のPCで動作させることには対応していません。
+        この点は今後の課題です。
+      </div>
+
+      <p>
+        以上の変更を行ったソフトウェアについて、修正後の動作を確認しています。
+        最新のソースコードとマニュアルは、下記の関連資料から確認できます。
+      </p>
+    </section>
+
+    <!-- 3. RTミドルウェア -->
+    <section id="version">
+      <div class="section-heading">
+        <div class="section-number">03</div>
         <h2>使用したRTミドルウェアのバージョン</h2>
       </div>
 
@@ -730,10 +748,10 @@
       </ul>
     </section>
 
-    <!-- 3. 開発環境 -->
+    <!-- 4. 開発環境 -->
     <section id="environment">
       <div class="section-heading">
-        <div class="section-number">03</div>
+        <div class="section-number">04</div>
         <h2>開発環境・開発言語・使用デバイス</h2>
       </div>
 
@@ -772,10 +790,10 @@
       </div>
     </section>
 
-    <!-- 4. RTC -->
+    <!-- 5. RTC -->
     <section id="rtc">
       <div class="section-heading">
-        <div class="section-number">04</div>
+        <div class="section-number">05</div>
         <h2>開発したRTC・再利用したコンポーネント</h2>
       </div>
 
@@ -853,10 +871,10 @@
       </ul>
     </section>
 
-    <!-- 5. 関連資料 -->
+    <!-- 6. 関連資料 -->
     <section id="documents">
       <div class="section-heading">
-        <div class="section-number">05</div>
+        <div class="section-number">06</div>
         <h2>関連ドキュメント・発表スライド</h2>
       </div>
 
@@ -890,11 +908,8 @@
 
       <h3>発表スライド</h3>
 
-      <p>
-        以下から発表スライドを閲覧できます。
-      </p>
+      <p>以下から発表スライドを閲覧できます。</p>
 
-      <!-- PDFを別タブで開くボタン -->
       <div class="button-group">
         <a class="btn-link"
            href="./slides/presentation.pdf.pdf"
@@ -904,7 +919,6 @@
         </a>
       </div>
 
-      <!-- PDF表示部分 -->
       <div class="pdf-viewer">
         <iframe
           src="./slides/presentation.pdf.pdf"
@@ -914,10 +928,10 @@
       </div>
     </section>
 
-    <!-- 6. 動作方法・デモ動画 -->
+    <!-- 7. 動作方法・デモ動画 -->
     <section id="demo">
       <div class="section-heading">
-        <div class="section-number">06</div>
+        <div class="section-number">07</div>
         <h2>動作方法・デモ動画</h2>
       </div>
 
